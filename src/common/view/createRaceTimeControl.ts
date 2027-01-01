@@ -24,9 +24,13 @@ export function createRaceTimeControl(
 ): TimeControlNode {
   const a11y = StringManager.getInstance().getCommonA11yStrings();
   const step = (elapsed: number) => {
+    const wasOver = clock.isOverProperty.value;
     clock.advance(elapsed);
-    // The end of the race has its own announcement.
     if (clock.isOverProperty.value) {
+      // finishedEmitter announces the arrival itself; a press after that repeats the result.
+      if (wasOver) {
+        timeControl.addAccessibleContextResponse(createFinishedResponse());
+      }
       return;
     }
     const time = clock.timer.timeProperty.value;

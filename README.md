@@ -2,7 +2,7 @@
 
 [![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
-Race beads down tracks of different shapes to find out why the shortest path is not the fastest, and what shape is.
+Race beads down tracks of different shapes to find out why the shortest path is not the fastest, and which curve is.
 
 ## Features
 

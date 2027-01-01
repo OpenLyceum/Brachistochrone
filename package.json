@@ -2,7 +2,7 @@
   "name": "brachistochrone",
   "version": "0.0.0",
   "private": true,
-  "description": "Race beads down tracks of different shapes to find out why the shortest path is not the fastest, and what shape is.",
+  "description": "Race beads down tracks of different shapes to find out why the shortest path is not the fastest, and which curve is.",
   "keywords": [
     "simulation",
     "SceneryStack",
