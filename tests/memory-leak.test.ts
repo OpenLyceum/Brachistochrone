@@ -9,11 +9,20 @@
  * tests below using forceGC().
  */
 
-// seed:leak-imports:start
+import { NumberProperty } from "scenerystack/axon";
+import { ChoiceCheck } from "../src/common/model/ChoiceCheck.js";
+import { RaceClock } from "../src/common/model/RaceClock.js";
 import { TimeModel } from "../src/common/TimeModel.js";
-// seed:leak-imports:end
+import { CycloidModel } from "../src/cycloid/model/CycloidModel.js";
+import { RaceModel } from "../src/race/model/RaceModel.js";
+import { ShapeModel } from "../src/shape/model/ShapeModel.js";
 import { describeDisposalLeaks } from "./helpers/memoryLeak.js";
 
-// seed:leak-cases:start
-describeDisposalLeaks([{ name: "TimeModel", create: () => new TimeModel(), idempotentDispose: true }]);
-// seed:leak-cases:end
+describeDisposalLeaks([
+  { name: "TimeModel", create: () => new TimeModel(), idempotentDispose: true },
+  { name: "ChoiceCheck", create: () => new ChoiceCheck<string>("a") },
+  { name: "RaceClock", create: () => new RaceClock(new NumberProperty(1)) },
+  { name: "RaceModel", create: () => new RaceModel() },
+  { name: "ShapeModel", create: () => new ShapeModel() },
+  { name: "CycloidModel", create: () => new CycloidModel() },
+]);

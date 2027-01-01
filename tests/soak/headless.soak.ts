@@ -12,15 +12,17 @@
 
 import { StringProperty } from "scenerystack/axon";
 import { Tandem } from "scenerystack/tandem";
-// seed:soak-imports:start
-import SimColors from "../../src/SimColors.js";
-import { SimScreen } from "../../src/sim-screen/SimScreen.js";
-// seed:soak-imports:end
+import BrachistochroneColors from "../../src/BrachistochroneColors.js";
+import { CycloidScreen } from "../../src/cycloid/CycloidScreen.js";
+import { RaceScreen } from "../../src/race/RaceScreen.js";
+import { ShapeScreen } from "../../src/shape/ShapeScreen.js";
 import { describeHeadlessSoak } from "../helpers/headlessSoak.js";
 
 describeHeadlessSoak({
-  // seed:soak-screens:start
-  screens: () => [new SimScreen({ name: new StringProperty("Sim"), tandem: Tandem.OPT_OUT })],
-  tracked: () => ({ SimColors }),
-  // seed:soak-screens:end
+  screens: () => [
+    new RaceScreen({ name: new StringProperty("Race"), tandem: Tandem.OPT_OUT }),
+    new ShapeScreen({ name: new StringProperty("Shape"), tandem: Tandem.OPT_OUT }),
+    new CycloidScreen({ name: new StringProperty("Cycloid"), tandem: Tandem.OPT_OUT }),
+  ],
+  tracked: () => ({ BrachistochroneColors }),
 });

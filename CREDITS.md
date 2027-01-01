@@ -1,6 +1,6 @@
-# Credits — SceneryStackTemplate
+# Credits — Brachistochrone
 
-Reusable SceneryStack simulation template (one or N screens) with Vite, TypeScript, Biome, PWA support, and i18n scaffolding.
+An original OpenLyceum simulation of beads racing down tracks, and of the curve that brings them down fastest.
 
 ## License
 

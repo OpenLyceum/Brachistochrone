@@ -1,27 +1,140 @@
 {
-  "title": "Modèle de Simulation",
+  "title": "Brachistochrone",
   "screens": {
-    "sim": "Simulation"
+    "race": "Course",
+    "shape": "Forme",
+    "cycloid": "Cycloïde"
+  },
+  "common": {
+    "check": "Vérifier",
+    "correct": "Oui.",
+    "incorrect": "Pas tout à fait.",
+    "start": "Départ",
+    "gridScale": "Quadrillage : 1 m",
+    "barsTitle": "Temps sur chaque tronçon de la piste (s)",
+    "trackColumn": "Piste",
+    "lengthColumn": "Longueur (m)",
+    "timeColumn": "Temps (s)",
+    "trackA": "Piste A",
+    "trackB": "Piste B",
+    "ramp": "Rampe",
+    "yourTrack": "Votre piste",
+    "fastest": "La plus rapide"
+  },
+  "race": {
+    "viewTitle": "Deux pistes sans frottement du départ à l’arrivée",
+    "question": "Quelle perle arrive en premier ?",
+    "tie": "Elles arrivent ensemble",
+    "instructions": "Déplacez les coudes, prédisez la gagnante, puis appuyez sur lecture pour lâcher les deux perles.",
+    "winnerLongerPattern": "{{winner}} gagne de {{margin}} s, bien qu’elle soit plus longue de {{difference}} m. Sa perle a glissé en moyenne à {{winnerSpeed}} m/s, contre {{loserSpeed}} m/s.",
+    "winnerShorterPattern": "{{winner}} gagne de {{margin}} s. Elle est plus courte de {{difference}} m. Sa perle a glissé en moyenne à {{winnerSpeed}} m/s, contre {{loserSpeed}} m/s.",
+    "winnerSameLengthPattern": "{{winner}} gagne de {{margin}} s, et les pistes sont de même longueur. Sa perle a glissé en moyenne à {{winnerSpeed}} m/s, contre {{loserSpeed}} m/s.",
+    "tiePattern": "Les deux perles mettent {{time}} s."
+  },
+  "shape": {
+    "viewTitle": "Votre piste et une rampe droite",
+    "goalHeading": "Formez une piste qui soit :",
+    "goalBreakEven": "plus longue, à égalité de temps",
+    "goalLongerFaster": "10 % plus longue, mais plus rapide",
+    "goalNearFastest": "à moins de 2 % de la plus rapide",
+    "correctBreakEvenPattern": "Oui. Votre piste est plus longue de {{extra}} m, et sa vitesse moyenne plus élevée compense cela, sans plus : {{time}} s, contre {{rampTime}} s.",
+    "correctLongerFasterPattern": "Oui. Votre piste est plus longue de {{percent}} %, mais plus rapide de {{saved}} s. Sa vitesse moyenne plus élevée fait plus que compenser la distance.",
+    "correctNearFastestPattern": "Oui. Votre piste ne prend que {{percent}} % de temps de plus que la plus rapide de toutes les formes.",
+    "incorrectRampPattern": "Pas encore. Votre piste est plus longue de {{percent}} % et prend {{time}} s. La rampe prend {{rampTime}} s.",
+    "incorrectFastestPattern": "Pas encore. Votre piste prend {{percent}} % de temps de plus que la plus rapide de toutes les formes.",
+    "record": "Noter",
+    "clear": "Effacer",
+    "recordedColumn": "Notée"
+  },
+  "cycloid": {
+    "viewTitle": "Déplacez l’arrivée, puis essayez d’égaler la piste la plus rapide",
+    "ratioPattern": "Distance ÷ dénivelé : {{ratio}}",
+    "question": "La piste la plus rapide :",
+    "down": "descend tout du long",
+    "below": "passe plus bas que l’arrivée",
+    "level": "devient horizontale à l’arrivée",
+    "explainDownPattern": "Distance ÷ dénivelé vaut {{ratio}}, moins que π/2 (environ 1.57) : la piste la plus rapide descend encore à l’arrivée.",
+    "explainBelowPattern": "Distance ÷ dénivelé vaut {{ratio}}, plus que π/2 (environ 1.57) : il est payant de descendre plus bas pour gagner de la vitesse, puis de remonter.",
+    "explainLevelPattern": "Distance ÷ dénivelé vaut {{ratio}}, environ π/2 : le cercle fait un demi-tour et la piste est au plus bas à l’arrivée.",
+    "comparisonPattern": "Votre piste prend {{percent}} % de temps de plus que la plus rapide.",
+    "hidden": "La piste la plus rapide est cachée jusqu’à ce que vous vérifiiez une prédiction.",
+    "alwaysShowFastest": "Toujours montrer la plus rapide",
+    "showCircle": "Cercle qui roule"
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "resetAllHelp": "Remet cet écran dans son état initial.",
+      "resetAll": "Écran réinitialisé.",
+      "bendNamePattern": "Coude {{number}} de votre piste",
+      "bendHelp": "Monte ou descend ce coude. Maintenez Maj pour de plus petits pas.",
+      "depthPattern": "{{depth}} m plus bas que le départ",
+      "stepBack": "Reculer d’un pas",
+      "timePattern": "{{time}} s.",
+      "beadPlacePattern": "{{name}} : perle à {{x}} m à l’horizontale.",
+      "trackTimePattern": "Votre piste prend {{time}} s.",
+      "finishedPattern": "Les deux perles sont arrivées. {{firstName}} : {{firstTime}} s. {{secondName}} : {{secondTime}} s."
+    },
+    "race": {
       "screenSummary": {
-        "playArea": "La zone de jeu affiche le contenu principal de la simulation.",
-        "controlArea": "La zone de contrôle comporte un bouton Tout réinitialiser qui ramène la simulation à son état initial.",
-        "interactionHint": "Explorez la simulation en interagissant avec ses commandes."
+        "playArea": "La zone de jeu montre deux pistes, A et B, qui ont le même départ et la même arrivée. Chacune a un coude que vous pouvez déplacer. Des barres montrent le temps de chaque perle sur les tronçons de sa piste.",
+        "controlArea": "La zone de commande comprend les commandes du temps, la longueur et le temps de chaque piste, et une prédiction de la gagnante.",
+        "interactionHint": "Prédisez quelle perle arrive en premier, puis lancez la lecture."
       },
-      "currentDetails": "La simulation est dans son état initial.",
+      "currentDetailsPattern": "La piste A mesure {{lengthA}} m, et son coude est à {{xA}} m à l’horizontale et {{depthA}} m plus bas. La piste B mesure {{lengthB}} m, et son coude est à {{xB}} m à l’horizontale et {{depthB}} m plus bas. {{race}}",
+      "waiting": "Les perles attendent au départ.",
+      "running": "La course est en cours.",
       "controls": {
-        "exampleControl": "Contrôle d'exemple",
-        "resetAllHelp": "Ramène la simulation à son état initial."
+        "bendA": "Coude de la piste A",
+        "bendB": "Coude de la piste B",
+        "bendHelp": "Déplacez avec les touches fléchées. Maintenez Maj pour de plus petits pas.",
+        "questionHelp": "Votre prédiction est enregistrée quand les perles sont lâchées."
       },
       "responses": {
-        "resetAll": "La simulation a été réinitialisée à son état initial."
+        "bendMovedPattern": "Coude à {{x}} m à l’horizontale, {{depth}} m plus bas. Longueur de la piste : {{length}} m."
+      }
+    },
+    "shape": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre une rampe droite et votre piste, qui a cinq coudes que vous pouvez monter et descendre. Des barres montrent le temps passé sur chaque tronçon des deux.",
+        "controlArea": "La zone de commande comprend les commandes du temps, un but auquel comparer votre piste, et un relevé des pistes notées.",
+        "interactionHint": "Descendez le premier coude. La piste plus longue prend-elle plus ou moins de temps ?"
+      },
+      "currentDetailsPattern": "Votre piste mesure {{length}} m et prend {{time}} s. La rampe mesure {{rampLength}} m et prend {{rampTime}} s. Les coudes de votre piste sont plus bas que le départ de, en mètres : {{depths}}. Pistes notées : {{count}}.",
+      "controls": {
+        "goalHelp": "Choisissez un but, formez votre piste, puis vérifiez.",
+        "checkHelp": "Compare votre piste au but.",
+        "recordHelp": "Ajoute la longueur et le temps de votre piste au relevé.",
+        "clearHelp": "Efface les pistes notées."
+      },
+      "responses": {
+        "recordedPattern": "Piste {{number}} notée : {{length}} m, {{time}} s.",
+        "alreadyRecorded": "Cette piste est déjà la dernière du relevé.",
+        "cleared": "Pistes notées effacées.",
+        "nothingToClear": "Il n’y a pas de piste notée."
+      }
+    },
+    "cycloid": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre votre piste, avec cinq coudes, et une arrivée que vous pouvez déplacer. On peut aussi montrer la piste la plus rapide vers cette arrivée et le cercle roulant qui la trace.",
+        "controlArea": "La zone de commande comprend les commandes du temps, une prédiction sur la piste la plus rapide, et des options pour montrer cette piste et son cercle.",
+        "interactionHint": "Déplacez l’arrivée, prédisez le tracé de la piste la plus rapide, puis vérifiez."
+      },
+      "currentDetailsPattern": "L’arrivée est à {{x}} m à l’horizontale et {{depth}} m plus bas. Votre piste prend {{time}} s. {{fastest}}",
+      "fastestPattern": "La piste la plus rapide prend {{time}} s. Son point le plus bas est à {{lowest}} m sous le départ.",
+      "controls": {
+        "finish": "Arrivée mobile",
+        "finishHelp": "Déplacez avec les touches fléchées. Maintenez Maj pour de plus petits pas.",
+        "questionHelp": "Prédisez le tracé de la piste la plus rapide, puis vérifiez.",
+        "checkHelp": "Vérifie votre prédiction et montre la piste la plus rapide.",
+        "alwaysShowFastestHelp": "Montre la piste la plus rapide avant la vérification d’une prédiction.",
+        "showCircleHelp": "Dessine le cercle roulant quand la piste la plus rapide est montrée."
+      },
+      "responses": {
+        "finishMovedPattern": "Arrivée à {{x}} m à l’horizontale, {{depth}} m plus bas."
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Exemple de bascule"
+    "title": "Simulation"
   }
 }

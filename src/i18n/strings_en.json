@@ -1,27 +1,140 @@
 {
-  "title": "SceneryStack Template",
+  "title": "Brachistochrone",
   "screens": {
-    "sim": "Sim"
+    "race": "Race",
+    "shape": "Shape",
+    "cycloid": "Cycloid"
+  },
+  "common": {
+    "check": "Check",
+    "correct": "Yes.",
+    "incorrect": "Not quite.",
+    "start": "Start",
+    "gridScale": "Grid: 1 m",
+    "barsTitle": "Time on each piece of track (s)",
+    "trackColumn": "Track",
+    "lengthColumn": "Length (m)",
+    "timeColumn": "Time (s)",
+    "trackA": "Track A",
+    "trackB": "Track B",
+    "ramp": "Ramp",
+    "yourTrack": "Your track",
+    "fastest": "Fastest"
+  },
+  "race": {
+    "viewTitle": "Two frictionless tracks from start to finish",
+    "question": "Which bead arrives first?",
+    "tie": "They tie",
+    "instructions": "Drag the bends, predict the winner, then press play to release both beads.",
+    "winnerLongerPattern": "{{winner}} wins by {{margin}} s, though it is {{difference}} m longer. Its bead averaged {{winnerSpeed}} m/s, against {{loserSpeed}} m/s.",
+    "winnerShorterPattern": "{{winner}} wins by {{margin}} s. It is {{difference}} m shorter. Its bead averaged {{winnerSpeed}} m/s, against {{loserSpeed}} m/s.",
+    "winnerSameLengthPattern": "{{winner}} wins by {{margin}} s, and the tracks are equally long. Its bead averaged {{winnerSpeed}} m/s, against {{loserSpeed}} m/s.",
+    "tiePattern": "Both beads take {{time}} s."
+  },
+  "shape": {
+    "viewTitle": "Your track and a straight ramp",
+    "goalHeading": "Shape a track that is:",
+    "goalBreakEven": "longer, but ties the ramp",
+    "goalLongerFaster": "10% longer, yet faster",
+    "goalNearFastest": "within 2% of the fastest possible",
+    "correctBreakEvenPattern": "Yes. Your track is {{extra}} m longer, and its higher average speed makes up for that and no more: {{time}} s, against {{rampTime}} s.",
+    "correctLongerFasterPattern": "Yes. Your track is {{percent}}% longer but {{saved}} s faster. Its higher average speed more than makes up for the distance.",
+    "correctNearFastestPattern": "Yes. Your track takes only {{percent}}% more time than the fastest track of any shape.",
+    "incorrectRampPattern": "Not yet. Your track is {{percent}}% longer and takes {{time}} s. The ramp takes {{rampTime}} s.",
+    "incorrectFastestPattern": "Not yet. Your track takes {{percent}}% more time than the fastest track of any shape.",
+    "record": "Record",
+    "clear": "Clear",
+    "recordedColumn": "Recorded"
+  },
+  "cycloid": {
+    "viewTitle": "Move the finish, then try to match the fastest track",
+    "ratioPattern": "Distance ÷ drop: {{ratio}}",
+    "question": "The fastest track:",
+    "down": "runs downhill all the way",
+    "below": "dips below the finish",
+    "level": "levels off just at the finish",
+    "explainDownPattern": "Distance ÷ drop is {{ratio}}, less than π/2 (about 1.57), so the fastest track is still heading down when it arrives.",
+    "explainBelowPattern": "Distance ÷ drop is {{ratio}}, more than π/2 (about 1.57), so it pays to go deeper for speed and climb back up.",
+    "explainLevelPattern": "Distance ÷ drop is {{ratio}}, about π/2, so the circle makes half a turn and the track is lowest at the finish.",
+    "comparisonPattern": "Your track takes {{percent}}% more time than the fastest.",
+    "hidden": "The fastest track is hidden until you check a prediction.",
+    "alwaysShowFastest": "Always show the fastest track",
+    "showCircle": "Rolling circle"
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "resetAllHelp": "Returns this screen to its starting state.",
+      "resetAll": "Screen reset.",
+      "bendNamePattern": "Bend {{number}} of your track",
+      "bendHelp": "Raises or lowers this bend. Hold Shift for smaller steps.",
+      "depthPattern": "{{depth}} m below the start",
+      "stepBack": "Step Backward",
+      "timePattern": "{{time}} s.",
+      "beadPlacePattern": "{{name}}: bead {{x}} m across.",
+      "trackTimePattern": "Your track takes {{time}} s.",
+      "finishedPattern": "Both beads have arrived. {{firstName}}: {{firstTime}} s. {{secondName}}: {{secondTime}} s."
+    },
+    "race": {
       "screenSummary": {
-        "playArea": "The play area shows the main simulation content.",
-        "controlArea": "The control area has a Reset All button that returns the simulation to its starting state.",
-        "interactionHint": "Explore the simulation by interacting with its controls."
+        "playArea": "The play area shows two tracks, A and B, that share a start and a finish. Each has one bend that you can move. Bars show the time each bead spends on the pieces of its track.",
+        "controlArea": "The control area has time controls, the length and time of each track, and a prediction of the winner.",
+        "interactionHint": "Predict which bead arrives first, then play."
       },
-      "currentDetails": "The simulation is in its initial state.",
+      "currentDetailsPattern": "Track A is {{lengthA}} m long, with its bend {{xA}} m across and {{depthA}} m down. Track B is {{lengthB}} m long, with its bend {{xB}} m across and {{depthB}} m down. {{race}}",
+      "waiting": "The beads are waiting at the start.",
+      "running": "The race is under way.",
       "controls": {
-        "exampleControl": "Example control",
-        "resetAllHelp": "Returns the simulation to its starting state."
+        "bendA": "Bend of track A",
+        "bendB": "Bend of track B",
+        "bendHelp": "Move with the arrow keys. Hold Shift for smaller steps.",
+        "questionHelp": "Your prediction is locked in when the beads are released."
       },
       "responses": {
-        "resetAll": "Simulation reset to its initial state."
+        "bendMovedPattern": "Bend {{x}} m across, {{depth}} m down. Track length {{length}} m."
+      }
+    },
+    "shape": {
+      "screenSummary": {
+        "playArea": "The play area shows a straight ramp and your track, which has five bends that you can raise and lower. Bars show the time spent on each piece of both.",
+        "controlArea": "The control area has time controls, a goal to check your track against, and a log of recorded tracks.",
+        "interactionHint": "Lower the first bend. Does the longer track take more time or less?"
+      },
+      "currentDetailsPattern": "Your track is {{length}} m long and takes {{time}} s. The ramp is {{rampLength}} m long and takes {{rampTime}} s. The bends of your track are this many meters below the start: {{depths}}. Recorded tracks: {{count}}.",
+      "controls": {
+        "goalHelp": "Choose a goal, shape your track, then check.",
+        "checkHelp": "Compares your track with the goal.",
+        "recordHelp": "Adds the length and time of your track to the log.",
+        "clearHelp": "Removes the recorded tracks."
+      },
+      "responses": {
+        "recordedPattern": "Recorded track {{number}}: {{length}} m, {{time}} s.",
+        "alreadyRecorded": "This track is already the latest one in the log.",
+        "cleared": "Recorded tracks removed.",
+        "nothingToClear": "There are no recorded tracks."
+      }
+    },
+    "cycloid": {
+      "screenSummary": {
+        "playArea": "The play area shows your track, with five bends, and a finish that you can move. The fastest track to that finish, and the rolling circle that traces it, can be shown as well.",
+        "controlArea": "The control area has time controls, a prediction about the fastest track, and options to show that track and its circle.",
+        "interactionHint": "Move the finish, predict the course of the fastest track, then check."
+      },
+      "currentDetailsPattern": "The finish is {{x}} m across and {{depth}} m down. Your track takes {{time}} s. {{fastest}}",
+      "fastestPattern": "The fastest track takes {{time}} s. Its lowest point is {{lowest}} m below the start.",
+      "controls": {
+        "finish": "Movable finish",
+        "finishHelp": "Move with the arrow keys. Hold Shift for smaller steps.",
+        "questionHelp": "Predict the course of the fastest track, then check.",
+        "checkHelp": "Checks your prediction and shows the fastest track.",
+        "alwaysShowFastestHelp": "Shows the fastest track before you check a prediction.",
+        "showCircleHelp": "Draws the rolling circle whenever the fastest track is shown."
+      },
+      "responses": {
+        "finishMovedPattern": "Finish {{x}} m across, {{depth}} m down."
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Example Toggle"
+    "title": "Simulation"
   }
 }

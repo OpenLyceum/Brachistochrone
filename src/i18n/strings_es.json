@@ -1,27 +1,140 @@
 {
-  "title": "Plantilla de Simulación",
+  "title": "Braquistócrona",
   "screens": {
-    "sim": "Simulación"
+    "race": "Carrera",
+    "shape": "Forma",
+    "cycloid": "Cicloide"
+  },
+  "common": {
+    "check": "Comprobar",
+    "correct": "Sí.",
+    "incorrect": "No exactamente.",
+    "start": "Salida",
+    "gridScale": "Cuadrícula: 1 m",
+    "barsTitle": "Tiempo en cada tramo de la pista (s)",
+    "trackColumn": "Pista",
+    "lengthColumn": "Longitud (m)",
+    "timeColumn": "Tiempo (s)",
+    "trackA": "Pista A",
+    "trackB": "Pista B",
+    "ramp": "Rampa",
+    "yourTrack": "Tu pista",
+    "fastest": "La más rápida"
+  },
+  "race": {
+    "viewTitle": "Dos pistas sin fricción de la salida a la meta",
+    "question": "¿Qué cuenta llega primero?",
+    "tie": "Empatan",
+    "instructions": "Arrastra las curvas, predice la ganadora y pulsa reproducir para soltar las dos cuentas.",
+    "winnerLongerPattern": "{{winner}} gana por {{margin}} s, aunque es {{difference}} m más larga. Su cuenta promedió {{winnerSpeed}} m/s, frente a {{loserSpeed}} m/s.",
+    "winnerShorterPattern": "{{winner}} gana por {{margin}} s. Es {{difference}} m más corta. Su cuenta promedió {{winnerSpeed}} m/s, frente a {{loserSpeed}} m/s.",
+    "winnerSameLengthPattern": "{{winner}} gana por {{margin}} s, y las pistas son igual de largas. Su cuenta promedió {{winnerSpeed}} m/s, frente a {{loserSpeed}} m/s.",
+    "tiePattern": "Las dos cuentas tardan {{time}} s."
+  },
+  "shape": {
+    "viewTitle": "Tu pista y una rampa recta",
+    "goalHeading": "Forma una pista que sea:",
+    "goalBreakEven": "más larga, pero empate con la rampa",
+    "goalLongerFaster": "un 10 % más larga, pero más rápida",
+    "goalNearFastest": "a menos del 2 % de la más rápida",
+    "correctBreakEvenPattern": "Sí. Tu pista es {{extra}} m más larga y su mayor velocidad media compensa eso y nada más: {{time}} s, frente a {{rampTime}} s.",
+    "correctLongerFasterPattern": "Sí. Tu pista es un {{percent}} % más larga, pero {{saved}} s más rápida. Su mayor velocidad media compensa de sobra la distancia.",
+    "correctNearFastestPattern": "Sí. Tu pista tarda solo un {{percent}} % más que la pista más rápida de cualquier forma.",
+    "incorrectRampPattern": "Todavía no. Tu pista es un {{percent}} % más larga y tarda {{time}} s. La rampa tarda {{rampTime}} s.",
+    "incorrectFastestPattern": "Todavía no. Tu pista tarda un {{percent}} % más que la pista más rápida de cualquier forma.",
+    "record": "Registrar",
+    "clear": "Borrar",
+    "recordedColumn": "Registro"
+  },
+  "cycloid": {
+    "viewTitle": "Mueve la meta e intenta igualar la pista más rápida",
+    "ratioPattern": "Distancia ÷ desnivel: {{ratio}}",
+    "question": "La pista más rápida:",
+    "down": "baja todo el tiempo",
+    "below": "pasa por debajo de la meta",
+    "level": "se nivela justo en la meta",
+    "explainDownPattern": "Distancia ÷ desnivel es {{ratio}}, menos que π/2 (unos 1.57), así que la pista más rápida aún baja al llegar.",
+    "explainBelowPattern": "Distancia ÷ desnivel es {{ratio}}, más que π/2 (unos 1.57), así que conviene bajar más para ganar velocidad y volver a subir.",
+    "explainLevelPattern": "Distancia ÷ desnivel es {{ratio}}, cerca de π/2, así que el círculo da media vuelta y la pista es más baja en la meta.",
+    "comparisonPattern": "Tu pista tarda un {{percent}} % más que la más rápida.",
+    "hidden": "La pista más rápida está oculta hasta que compruebes una predicción.",
+    "alwaysShowFastest": "Mostrar siempre la más rápida",
+    "showCircle": "Círculo que rueda"
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "resetAllHelp": "Devuelve esta pantalla a su estado inicial.",
+      "resetAll": "Pantalla restablecida.",
+      "bendNamePattern": "Curva {{number}} de tu pista",
+      "bendHelp": "Sube o baja esta curva. Mantén Mayús para pasos más pequeños.",
+      "depthPattern": "{{depth}} m por debajo de la salida",
+      "stepBack": "Retroceder un paso",
+      "timePattern": "{{time}} s.",
+      "beadPlacePattern": "{{name}}: cuenta a {{x}} m en horizontal.",
+      "trackTimePattern": "Tu pista tarda {{time}} s.",
+      "finishedPattern": "Las dos cuentas han llegado. {{firstName}}: {{firstTime}} s. {{secondName}}: {{secondTime}} s."
+    },
+    "race": {
       "screenSummary": {
-        "playArea": "El área de juego muestra el contenido principal de la simulación.",
-        "controlArea": "El área de control tiene un botón Restablecer todo que devuelve la simulación a su estado inicial.",
-        "interactionHint": "Explora la simulación interactuando con sus controles."
+        "playArea": "El área de juego muestra dos pistas, A y B, con la misma salida y la misma meta. Cada una tiene una curva que puedes mover. Unas barras muestran el tiempo de cada cuenta en los tramos de su pista.",
+        "controlArea": "El área de control tiene controles de tiempo, la longitud y el tiempo de cada pista y una predicción de la ganadora.",
+        "interactionHint": "Predice qué cuenta llega primero y reproduce."
       },
-      "currentDetails": "La simulación está en su estado inicial.",
+      "currentDetailsPattern": "La pista A mide {{lengthA}} m y su curva está a {{xA}} m en horizontal y {{depthA}} m hacia abajo. La pista B mide {{lengthB}} m y su curva está a {{xB}} m en horizontal y {{depthB}} m hacia abajo. {{race}}",
+      "waiting": "Las cuentas esperan en la salida.",
+      "running": "La carrera está en curso.",
       "controls": {
-        "exampleControl": "Control de ejemplo",
-        "resetAllHelp": "Devuelve la simulación a su estado inicial."
+        "bendA": "Curva de la pista A",
+        "bendB": "Curva de la pista B",
+        "bendHelp": "Mueve con las teclas de flecha. Mantén Mayús para pasos más pequeños.",
+        "questionHelp": "Tu predicción queda fijada al soltar las cuentas."
       },
       "responses": {
-        "resetAll": "La simulación se ha restablecido a su estado inicial."
+        "bendMovedPattern": "Curva a {{x}} m en horizontal y {{depth}} m hacia abajo. Longitud de la pista: {{length}} m."
+      }
+    },
+    "shape": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra una rampa recta y tu pista, con cinco curvas que puedes subir y bajar. Unas barras muestran el tiempo en cada tramo de ambas.",
+        "controlArea": "El área de control tiene controles de tiempo, un objetivo con el que comprobar tu pista y un registro de pistas.",
+        "interactionHint": "Baja la primera curva. ¿La pista más larga tarda más o menos?"
+      },
+      "currentDetailsPattern": "Tu pista mide {{length}} m y tarda {{time}} s. La rampa mide {{rampLength}} m y tarda {{rampTime}} s. Las curvas de tu pista están a estos metros por debajo de la salida: {{depths}}. Pistas registradas: {{count}}.",
+      "controls": {
+        "goalHelp": "Elige un objetivo, da forma a tu pista y comprueba.",
+        "checkHelp": "Compara tu pista con el objetivo.",
+        "recordHelp": "Añade la longitud y el tiempo de tu pista al registro.",
+        "clearHelp": "Borra las pistas registradas."
+      },
+      "responses": {
+        "recordedPattern": "Pista {{number}} registrada: {{length}} m, {{time}} s.",
+        "alreadyRecorded": "Esta pista ya es la última del registro.",
+        "cleared": "Pistas registradas borradas.",
+        "nothingToClear": "No hay pistas registradas."
+      }
+    },
+    "cycloid": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra tu pista, con cinco curvas, y una meta que puedes mover. También puede mostrarse la pista más rápida hasta esa meta y el círculo rodante que la traza.",
+        "controlArea": "El área de control tiene controles de tiempo, una predicción sobre la pista más rápida y opciones para mostrar esa pista y su círculo.",
+        "interactionHint": "Mueve la meta, predice el recorrido de la pista más rápida y comprueba."
+      },
+      "currentDetailsPattern": "La meta está a {{x}} m en horizontal y {{depth}} m hacia abajo. Tu pista tarda {{time}} s. {{fastest}}",
+      "fastestPattern": "La pista más rápida tarda {{time}} s. Su punto más bajo está {{lowest}} m por debajo de la salida.",
+      "controls": {
+        "finish": "Meta móvil",
+        "finishHelp": "Mueve con las teclas de flecha. Mantén Mayús para pasos más pequeños.",
+        "questionHelp": "Predice el recorrido de la pista más rápida y comprueba.",
+        "checkHelp": "Comprueba tu predicción y muestra la pista más rápida.",
+        "alwaysShowFastestHelp": "Muestra la pista más rápida antes de comprobar una predicción.",
+        "showCircleHelp": "Dibuja el círculo rodante siempre que se muestre la pista más rápida."
+      },
+      "responses": {
+        "finishMovedPattern": "Meta a {{x}} m en horizontal y {{depth}} m hacia abajo."
       }
     }
   },
   "preferences": {
-    "title": "Simulación",
-    "exampleToggle": "Ejemplo de alternancia"
+    "title": "Simulación"
   }
 }
